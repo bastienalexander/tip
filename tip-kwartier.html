@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Textielkwartier</title>
+<link rel="stylesheet" href="https://use.typekit.net/xcs1asb.css">
+<style>
+:root{--bg:#ecebe7;--ink:#141414;--mute:#6b6a66;--line:#c9c7c0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--ink:#f1f0ec;--mute:#9a9893;--line:#3a3936}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:32px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+p.lead{margin:0 0 18px;color:var(--mute);max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--mute)}
+.row .lab{min-width:70px}
+button,select{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{accent-color:var(--ink)}
+#scrub{flex:1;min-width:160px}
+.stagewrap{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+svg#stage{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.stagewrap:fullscreen{display:flex;align-items:center;justify-content:center;background:#000;border:0;border-radius:0}
+.stagewrap:fullscreen svg{max-height:100vh;width:auto;max-width:100vw}
+#t{font-variant-numeric:tabular-nums;min-width:42px}
+#nums text{text-anchor:middle;dominant-baseline:central;font-family:"neue-haas-grotesk-display","Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:15px}
+html.embed main{max-width:none;padding:0}html.embed main>*:not(.stagewrap){display:none}html.embed .stagewrap{margin:0;border:0;border-radius:0}html.embed body{overflow:hidden}
+</style><script>if(/embed/.test(location.search))document.documentElement.classList.add('embed')</script><style>.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;font:600 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;color:#fff;background:#141414;padding:9px 14px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}.back:hover{background:#333}.back:focus-visible{outline:2px solid #E6177A;outline-offset:2px}html.embed .back{display:none}@media print{.back{display:none}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap"><style id="sitefont">
+body,button,select,input,label,.back{font-family:"Space Grotesk",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+body{font-weight:300;letter-spacing:.005em}
+h1,h2,h3,b,strong,.back,button.on{font-weight:500}
+h1{letter-spacing:-.02em}
+</style><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body><main><a class="back" href="index.html" aria-label="Terug naar het overzicht">← Overzicht</a>
+<h1>Textielkwartier · het gebied</h1>
+<p class="lead">Richting 01. Het Textielkwartier is onderdeel van het TextielMuseum. Eén lijn begint in de T, trekt de grens van het gebied en eindigt in de L. Daarna verschuift die grens: van een strak kader naar een kavel en een wijk, zoals een kwartier op de kaart. De hoeken 1 tot 4 maken er een plek van.</p>
+<div class="row"><span class="lab">Kleur</span><span id="themes"></span></div>
+<div class="row"><span class="lab">Gebied</span><button id="bAuto" class="on">Verschuift</button><span id="shapes"></span><button id="bNums" class="on">Hoeken 1–4</button><span style="width:10px"></span>dikte <input id="w" type="range" min="1.5" max="8" step=".25" value="2.7"></div>
+<div class="row"><span class="lab">Tijd</span><button id="bPlay" class="on">Pauze</button><input id="scrub" type="range" min="0" max="14" step=".01" value="0"><span id="t">0.0s</span>
+<select id="spd"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select><button id="bFs">Volledig scherm</button></div>
+<div class="stagewrap" id="wrap">
+<svg id="stage" viewBox="-60 -5 640 360" width="1600" height="900" xmlns="http://www.w3.org/2000/svg">
+ <rect id="bg" x="-60" y="-5" width="640" height="360"/>
+ <g id="vis" fill="none" stroke-miterlimit="6.9" stroke-linejoin="miter">
+  <path id="hero"/>
+  <g id="lets">
+<path d="M284.3,86.2v-12.4h22.8v-10.9h-22.8v-11.2h29.3v-10.9h-41.4v56.2h42.2v-10.8H284.3Z"/>
+<path d="M245.8,97h12v-56.2h-12V97Z"/>
+<path d="M192.8,40.8v10.9h16.1v45.3h12v-45.3h16v-10.9H192.8Z"/>
+<path d="M163.1,76.6l13.7,20.4h13.6l-19.7-29.3,18.1-26.9h-13.6l-12.1,18.1-12-18.1h-13.7l18.1,26.9-19.7,29.3h13.7L163.1,76.6Z"/>
+<path d="M100.9,86.2v-12.4h22.9v-10.9h-22.9v-11.2h29.3v-10.9h-41.3v56.2h42.2v-10.8H100.9Z"/>
+<path d="M53.8,137.2l22.1-24.5h14l-20.8,23.3,22.4,32.9h-14l-16.5-24-7.2,8v16h-12v-56.2h12V137.2Z"/>
+<path d="M140.5,112.7l11.6,38.6,11.7-38.6h12.8l-18.4,56.2h-11.3l-12-37.7-12,37.7h-11.3l-18.5-56.2h12.9l11.6,38.6,11.7-38.6H140.5Z"/>
+<path d="M191.9,155.7l-4.9,13.2h-12.8l22.1-56.2h12.8l22.1,56.2h-12.8l-4.9-13.2H191.9ZM202.7,126.8l-6.8,18.5h13.6L202.7,126.8Z"/>
+<path d="M239.2,112.7h24.9q8.4,0,13.8,5.4t5.5,13.1q0,3.4-1.1,6.3-1,2.9-2.5,4.7-1.4,1.9-2.9,3.1-1.5,1.3-2.5,1.8l-1,.6,12,21.2h-12.9l-10.8-19.6h-10.4v19.6h-12.1V112.7ZM269.2,125.7q-2.2-2.1-5.5-2.1h-12.4v14.8h12.4q3.3,0,5.5-2,2.2-2.1,2.2-5.2Q271.4,127.9,269.2,125.7Z"/>
+<path d="M333.1,112.7v10.9h-16v45.3h-12v-45.3h-16.1v-10.9H333.1Z"/>
+<path d="M342,112.7h12v56.2h-12V112.7Z"/>
+<path d="M410.6,158.1v10.8h-42.2v-56.2h41.4v10.9h-29.3v11.2h22.8v10.9h-22.8v12.4H410.6Z"/>
+<path d="M421.8,112.7h24.9q8.3,0,13.8,5.4t5.4,13.1q0,3.4-1,6.3-1.1,2.9-2.5,4.7-1.4,1.9-2.9,3.1-1.5,1.3-2.6,1.8l-1,.6,12,21.2h-12.8l-10.8-19.6h-10.5v19.6h-12V112.7ZM451.7,125.7q-2.1-2.1-5.4-2.1h-12.5v14.8h12.5q3.3,0,5.4-2,2.2-2.1,2.2-5.2Q453.9,127.9,451.7,125.7Z"/>
+  </g>
+ </g>
+ <g id="nums"><text id="n2">2</text><text id="n3">3</text><text id="n4">4</text></g>
+</svg></div>
+</main>
+<script>
+const THEMES=[["Blauw","#0468BF","#ffffff"],["Lichtblauw","#B4D2EC","#0468BF"],["Wit","#F5F5F0","#0468BF"],["Zwart","#080808","#ffffff"]];
+const LOOP=14;
+// vaste punten: T-balk links (H) en de voet van de L (G, E). De hoeken B, C, D bewegen.
+const T_PART="M35.9,40.8h44.2v10.9h-16.1v45.3h-12v-45.3H27.5";
+const H=[27.5,51.7],G=[420,86.2],E=[337.6,86.2];
+const L_PART="v-45.4h-12v56.2h38.1";
+// gebieden: B linksonder, C rechtsonder, D rechtsboven (KWARTIER blijft altijd binnen de grens)
+const SHAPES=[
+ ["Kader",  [[27.5,310],[493,310],[493,86.2]]],
+ ["Kavel",  [[45,262],[400,340],[560,12]]],
+ ["Wijk",   [[0,300],[450,345],[545,135]]],
+];
+let theme=0,auto=true,fixed=0,nums=true,playing=true,speed=1,w=2.7,t=0,last=null;
+const hero=document.getElementById('hero'),lets=[...document.querySelectorAll('#lets path')];
+const ease=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,k)=>a.map((v,i)=>[v[0]+(b[i][0]-v[0])*k,v[1]+(b[i][1]-v[1])*k]);
+lets.forEach((p,i)=>{p.len=p.getTotalLength();const f=i/(lets.length-1);p.in=2.4+f*2.4;p.out=11.4+f*.9;});
+// tijdlijn van het gebied (in de automatische stand)
+const KEYS=[[0,0],[5.8,0],[6.8,1],[8.2,1],[9.2,2],[10.2,2],[11,0]];
+function shapeAt(t){
+ if(!auto)return SHAPES[fixed][1];
+ for(let i=0;i<KEYS.length-1;i++){const [t0,a]=KEYS[i],[t1,b]=KEYS[i+1];
+  if(t<t1){const k=ease((t-t0)/(t1-t0));return lerp(SHAPES[a][1],SHAPES[b][1],a===b?0:k);}}
+ return SHAPES[0][1];}
+const pt=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+function render(){
+ const [,bg,fg]=THEMES[theme];
+ document.getElementById('bg').setAttribute('fill',bg);
+ const vis=document.getElementById('vis');vis.setAttribute('stroke',fg);vis.setAttribute('stroke-width',w);
+ const [B,C,D]=shapeAt(t);
+ hero.setAttribute('d',`${T_PART}L${pt(B)}L${pt(C)}L${pt(D)}L${pt(G)}L${pt(E)}${L_PART}`);
+ const HL=hero.getTotalLength(),p=ease((t-.3)/3),q=ease((t-12.2)/1.5);
+ const done=p>=1&&q<=0;
+ hero.setAttribute('stroke-dasharray',done?'none':`${HL} ${HL+2}`);
+ hero.setAttribute('stroke-dashoffset',q>0?-q*HL:HL*(1-p));
+ lets.forEach(s=>{const a=ease((t-s.in)/1.1),b=ease((t-s.out)/.8),L=s.len;
+  s.setAttribute('stroke-dasharray',a>=1&&b<=0?'none':`${L} ${L+2}`);
+  s.setAttribute('stroke-dashoffset',b>0?-b*L:L*(1-a));});
+ // hoeknummers, net binnen de hoeken
+ const g=document.getElementById('nums');g.setAttribute('fill',fg);
+ const o=Math.max(0,Math.min(1,(t-5)/.6))*(1-Math.max(0,Math.min(1,(t-11.6)/.5)));
+ g.style.opacity=nums?o:0;
+ // elk cijfer op de middellijn van zijn hoek, altijd even ver van beide lijnen: nooit over de lijn
+ const M=17;
+ const put=(id,P,A,Z)=>{const u=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]};
+  const a=u([A[0]-P[0],A[1]-P[1]]),z=u([Z[0]-P[0],Z[1]-P[1]]),b=u([a[0]+z[0],a[1]+z[1]]);
+  const sh=Math.abs(a[0]*b[1]-a[1]*b[0]),d=Math.min(M/Math.max(sh,.2),90);
+  const e=document.getElementById(id);e.setAttribute('x',P[0]+b[0]*d);e.setAttribute('y',P[1]+b[1]*d);};
+ put('n2',D,C,G);put('n3',B,H,C);put('n4',C,B,D);
+ document.getElementById('scrub').value=t;document.getElementById('t').textContent=t.toFixed(1)+'s';}
+function loop(ts){if(last!==null&&playing){t=(t+(ts-last)/1000*speed)%LOOP;}last=ts;render();requestAnimationFrame(loop);}
+// knoppen
+const th=document.getElementById('themes');
+THEMES.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.className=i===theme?'on':'';b.onclick=()=>{theme=i;th.querySelectorAll('button').forEach((z,j)=>z.classList.toggle('on',j===i));};th.appendChild(b);});
+const sh=document.getElementById('shapes'),bAuto=document.getElementById('bAuto');
+function markShapes(){sh.querySelectorAll('button').forEach((z,j)=>z.classList.toggle('on',!auto&&j===fixed));bAuto.classList.toggle('on',auto);}
+SHAPES.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{auto=false;fixed=i;markShapes();};sh.appendChild(b);});
+bAuto.onclick=()=>{auto=true;markShapes();};
+const tg=(id,fn)=>{const b=document.getElementById(id);b.onclick=()=>b.classList.toggle('on',fn());};
+tg('bNums',()=>nums=!nums);
+tg('bPlay',()=>{playing=!playing;document.getElementById('bPlay').textContent=playing?'Pauze':'Afspelen';return playing;});
+document.getElementById('scrub').oninput=e=>{t=+e.target.value;};
+document.getElementById('spd').onchange=e=>speed=+e.target.value;
+document.getElementById('w').oninput=e=>w=+e.target.value;
+document.getElementById('bFs').onclick=()=>{const el=document.getElementById('wrap');document.fullscreenElement?document.exitFullscreen():el.requestFullscreen&&el.requestFullscreen();};
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();document.getElementById('bPlay').click();}});
+requestAnimationFrame(loop);
+</script><script>if(!document.fullscreenEnabled){const b=document.getElementById("bFs");if(b)b.style.display="none";}</script><script src="tip-ui.js?v=4"></script></body></html>
