@@ -47,7 +47,7 @@ h1,h2,h3,b,strong,.num,.back,button.on,button.big,.cap a,.demo a.open{font-weigh
 h1{letter-spacing:-.02em}
 </style></head><body><main>
 <header><h1>TIP · overzicht</h1><p>Visuele identiteit Textiel Innovatie Platform · eerste verkenning · november 2026</p></header>
-<nav><a href="#d1">01 Textielkwartier</a><a href="#d3">02 Patroon</a><a href="#d4">03 Kantelpunt</a><a href="tip-paperbus.html">Paperbus-tool →</a></nav>
+<nav><a href="#d1">01 Textielkwartier</a><a href="#d3">02 Patroon</a><a href="#d4">03 Kantelpunt</a><a href="tip-naamblok.html">Naamblok →</a><a href="tip-paperbus.html">Paperbus-tool →</a></nav>
 
 <section class="dir" id="d1"><div class="head"><span class="num">01</span><h2>Textielkwartier</h2><span class="sw"><i style="background:#0468BF"></i><i style="background:#141414"></i><i style="background:#B9D6F2"></i><i style="background:#fff"></i></span></div>
 <p class="kw">Kwartier, gebied, wijk, grens, plek · onderdeel van het TextielMuseum</p><div class="grid">
@@ -58,36 +58,43 @@ h1{letter-spacing:-.02em}
 
 <section class="dir" id="d3"><div class="head"><span class="num">02</span><h2>Patroon</h2><span class="sw"><i style="background:#7614DD"></i><i style="background:#17121F"></i><i style="background:#C5A8F5"></i><i style="background:#F3F0EA"></i></span></div>
 <p class="kw">Weefstructuur, repetitie</p><div class="grid">
- <div class="cell"><img src="beelden/pdf-p60.jpg" alt="Patroon: TIP en Textiel Innovatie Platform in weefstructuur"><div class="cap"><span><b>Beeldmerk</b> · Patroon</span></div></div>
- <div class="cell"><img class="bus" data-poster="pattern" src="beelden/pdf-p54.jpg" alt="Patroon op een paperbus"><div class="cap"><span><b>Paperbus</b> · Patroon</span></div></div>
+ <div class="cell"><img src="beelden/patroon-naamblok.svg" alt="Patroon: twee geweven TIP-woordmerken, met Textiel Innovatie Platform"><div class="cap"><span><b>Beeldmerk</b> · Patroon</span></div></div>
+ <div class="cell"><img class="bus" data-poster="zuil-606x325" src="beelden/pdf-p54.jpg" alt="Patroon op een paperbus"><div class="cap"><span><b>Paperbus</b> · Patroon</span></div></div>
  <div class="cell"><div class="frame" data-w="1600" data-h="900"><iframe src="tip-patroon.html?embed" loading="lazy" title="Patroon"></iframe></div><div class="cap"><span><b>Animatie</b> · TIP wordt geweven</span><a href="tip-patroon.html">Openen</a></div></div>
 </div></section>
 
 <section class="dir" id="d4"><div class="head"><span class="num">03</span><h2>Kantelpunt</h2><span class="sw"><i style="background:#141414"></i><i style="background:#2F4BEF"></i><i style="background:#C3CBFF"></i><i style="background:#F3F0EA"></i></span></div>
 <p class="kw">Tipping point · T\P en T/P</p><div class="grid">
- <div class="cell"><img src="beelden/pdf-p69.jpg" alt="Kantelpunt: T\P"><div class="cap"><span><b>Beeldmerk</b> · Kantelpunt</span></div></div>
- <div class="cell"><img class="bus" data-poster="tipping2" src="beelden/pdf-p76.jpg" alt="Kantelpunt op een paperbus"><div class="cap"><span><b>Paperbus</b> · Kantelpunt</span></div></div>
+ <div class="cell"><img src="beelden/kantelpunt-naamblok.svg" alt="Kantelpunt: T\P en T/P, met Textiel Innovatie Platform"><div class="cap"><span><b>Beeldmerk</b> · Kantelpunt</span></div></div>
+ <div class="cell"><img class="bus" data-poster="zuil2-606x325" src="beelden/pdf-p76.jpg" alt="Kantelpunt op een paperbus"><div class="cap"><span><b>Paperbus</b> · Kantelpunt</span></div></div>
  <div class="cell"><div class="frame" data-w="1600" data-h="900"><iframe src="tip-kantelpunt.html?embed" loading="lazy" title="Kantelpunt"></iframe></div><div class="cap"><span><b>Animatie</b> · de I klapt om</span><a href="tip-kantelpunt.html">Openen</a></div></div>
 </div></section>
 
 </main>
-<script src="paperbus-render.js?v=5"></script>
+<script src="paperbus-render.js?v=9"></script>
 <script>
 function fit(){document.querySelectorAll('.frame').forEach(f=>{const w=+f.dataset.w,h=+f.dataset.h,i=f.querySelector('iframe');
  f.style.aspectRatio=w+'/'+h;i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`scale(${f.clientWidth/w})`;});}
 addEventListener('resize',fit);fit();
 // paperbussen: elke poster om de zuil gebogen, net als in de paperbus-tool (lukt dit niet, dan blijft de PDF-pagina staan)
-(async()=>{if(location.protocol==='file:')return;
- try{const photo=await TIPBUS.loadImg('beelden/zuil.jpg');
+(async()=>{if(location.protocol==='file:'){ // als los bestand: foto en posters uit paperbus-assets.js, dan mag de browser ermee rekenen
+  await new Promise(ok=>{const sc=document.createElement('script');sc.src='paperbus-assets.js';sc.onload=sc.onerror=ok;document.head.appendChild(sc);});if(!window.TIPBUS_ASSETS)return;}
+ try{const photo=await TIPBUS.loadImg(window.TIPBUS_ASSETS?window.TIPBUS_ASSETS.zuil:'beelden/zuil.jpg');
   for(const img of document.querySelectorAll('img.bus')){try{
-   const art=await TIPBUS.loadSvgPoster('posters/'+img.dataset.poster+'.svg',1600);
-   const st={rep:true,...(TIPBUS.POSTERS[img.dataset.poster]||{})},g=TIPBUS.G,c=document.createElement('canvas');
+   let art=await TIPBUS.loadSvgPoster('posters/'+img.dataset.poster+'.svg',1600);
+   const rf=TIPBUS.realFormat(art);if(rf)art=rf.art;
+   const st={rep:true,...(TIPBUS.POSTERS[img.dataset.poster]||{}),...(rf?{span:rf.span}:{})},g=TIPBUS.G,c=document.createElement('canvas');
    c.width=960;c.height=600;c.className='bus';c.setAttribute('role','img');c.setAttribute('aria-label',img.alt+', sleep om de zuil te draaien');
-   const x=c.getContext('2d'),dw=600*photo.width/photo.height;x.imageSmoothingQuality='high'; // liggend 16:10, zoals de PDF-pagina's
-   const draw=W=>{const m=TIPBUS.render(photo,art,W,Math.round(W*photo.height/photo.width),st);x.fillStyle='#fff';x.fillRect(0,0,960,600);x.drawImage(m,(960-dw)/2,0,dw,600);};
-   draw(900);img.replaceWith(c);c.closest('.cell').querySelector('.cap span').textContent='Paperbus · sleep om te draaien';
+   // de hele zuil in beeld (van top tot voet), het vak rondom gevuld met een vage versie van dezelfde foto
+   const x=c.getContext('2d'),Y0=.14,Y1=.84,dh=600/(Y1-Y0),dw=dh*photo.width/photo.height,ox=480-((g.TL[0]+g.TR[0])/2)*dw,oy=-Y0*dh;x.imageSmoothingQuality='high';
+   const blur=document.createElement('canvas');blur.width=48;blur.height=30;const mid=document.createElement('canvas');mid.width=192;mid.height=120;mid.getContext('2d').imageSmoothingQuality='high';
+   const draw=W=>{const m=TIPBUS.render(photo,art,W,Math.round(W*photo.height/photo.width),st);
+    const bh=960*photo.height/photo.width,bx=blur.getContext('2d');bx.imageSmoothingQuality='high';bx.drawImage(m,0,-(bh-600)*.45*30/600,48,bh*30/600); // klein = vaag
+    mid.getContext('2d').drawImage(blur,0,0,192,120); // in twee stappen opschalen: zacht, geen blokjes
+    x.save();x.filter='blur(6px)';x.drawImage(mid,-20,-20,1000,640);x.restore();x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,960,600);x.drawImage(m,ox,oy,dw,dh);};
+   draw(1280);img.replaceWith(c);c.closest('.cell').querySelector('.cap span').textContent='Paperbus · sleep om te draaien';
    let busy=false;TIPBUS.dragRotate(c,{radius:()=>((g.TR[0]-g.TL[0])+(g.BR[0]-g.BL[0]))/4*dw*c.clientWidth/960,get:()=>st.rot||0,
-    set:a=>{st.rot=a;if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;draw(520);});},end:()=>requestAnimationFrame(()=>draw(900))});
+    set:a=>{st.rot=a;if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;draw(720);});},end:()=>requestAnimationFrame(()=>draw(1280))});
   }catch(e){}}}catch(e){}})();
 
 </script>

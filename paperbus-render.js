@@ -98,7 +98,9 @@
   // SVG-poster inladen en scherp omzetten (breedte en hoogte uit de viewBox)
   function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
   async function loadSvgPoster(url, hiH = 3200) {
-    const s = await (await fetch(url)).text(), vb = s.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number);
+    // als los bestand geopend: poster uit paperbus-assets.js (fetch mag dan niet)
+    const A = window.TIPBUS_ASSETS, key = url.replace(/^posters\//, '').replace(/\.svg$/, '');
+    const s = A && A.posters[key] ? A.posters[key] : await (await fetch(url)).text(), vb = s.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number);
     const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace('<svg ', `<svg width="${vb[2]}" height="${vb[3]}" `)));
     const c = document.createElement('canvas'); c.height = hiH; c.width = Math.round(vb[2] / vb[3] * hiH);
     const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); return c;
@@ -134,10 +136,20 @@
   // standaard-uitsnede per poster: size = vergroting, pos = welk deel in hoogte (0 boven – 1 onder), rot = draaien in graden
   // Textielkwartier groot; Patroon en Kantelpunt vullen het papier precies
   const POSTERS = {
+    'zuil-606x325': { size: 1, pos: .5, rot: -130 }, // TIP zuil: precies 1x rondom op ware grootte; gedraaid zodat Textiel Innovatie Platform vooraan staat
+    'zuil2-606x325': { size: 1, pos: .5, rot: 0 }, // TIP zuil 2 (Kantelpunt): precies 1x rondom op ware grootte
     kwartier:  { size: 1.25, pos: .15, rot: 60 }, // Textielkwartier: woordmerk vooraan op de zuil, kader loopt om de ronding
     pattern:   { size: 1,    pos: .5,  rot: 0 },
     tipping2:  { size: 1,    pos: .5,  rot: 0 },   // twee rijen naast elkaar, herhaalt precies 2x rondom
   };
 
-  window.TIPBUS = { G, POSTERS, spanFor, render, loadImg, loadSvgPoster, dragRotate };
+  // echt formaat Special Pillar 2 (606 × 325 mm): 20 mm overlap links eraf, de rest (586 mm) precies 1x rondom
+  function realFormat(art) {
+    const f = 606 / 325, a = art.width / art.height;
+    if (Math.abs(a - f) / f > .03) return null;
+    const x0 = Math.round(art.width * 20 / 606), c = document.createElement('canvas'); c.width = art.width - x0; c.height = art.height;
+    c.getContext('2d').drawImage(art, x0, 0, c.width, c.height, 0, 0, c.width, c.height);
+    return { art: c, span: 360 };
+  }
+  window.TIPBUS = { realFormat, G, POSTERS, spanFor, render, loadImg, loadSvgPoster, dragRotate };
 })();
